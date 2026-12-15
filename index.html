@@ -1,0 +1,961 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Juana Castro</title>
+<style>
+  :root{
+    --ink:#3c408a;
+    --paper:#ffffff;
+    --accent:#742129;
+    --line:rgba(60,64,138,0.18);
+    --muted:rgba(60,64,138,0.65);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#f1f1f4;
+      --paper:#111216;
+      --accent:#5fb3e8;
+      --line:rgba(241,241,244,0.16);
+      --muted:rgba(241,241,244,0.62);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#f1f1f4;
+    --paper:#111216;
+    --accent:#5fb3e8;
+    --line:rgba(241,241,244,0.16);
+    --muted:rgba(241,241,244,0.62);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    padding-left:max(20px, env(safe-area-inset-left,0px));
+    padding-right:max(20px, env(safe-area-inset-right,0px));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  /* iOS: stop the whole page from sliding sideways (overflow-x on body alone is ignored by iOS Safari) */
+  html,body{overflow-x:hidden;max-width:100%;}
+  @supports (overflow:clip){ html,body{overflow-x:clip;} }
+  body{position:relative;touch-action:pan-y pinch-zoom;}
+  .carousel,.car-track{touch-action:pan-y;}
+  .cert-inner{will-change:transform;}
+  .certs{overflow:hidden;padding:2px;}
+
+
+  /* ---------- in-app browser banner ---------- */
+  .inapp-banner{
+    position:sticky;top:0;z-index:50;
+    display:none;
+    align-items:center;gap:10px;
+    background:var(--ink);color:var(--paper);
+    padding:10px max(20px, env(safe-area-inset-left,0px)) 10px max(20px, env(safe-area-inset-right,0px));
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    font-size:13px;line-height:1.4;
+  }
+  .inapp-banner.show{display:flex;}
+  .inapp-banner .msg{flex:1;}
+  .inapp-banner button{
+    flex:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;letter-spacing:.5px;text-transform:uppercase;
+    background:var(--paper);color:var(--ink);
+    border:none;border-radius:16px;padding:7px 12px;cursor:pointer;
+  }
+  .inapp-banner .close{
+    background:transparent;color:var(--paper);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:6px 9px;border-radius:50%;font-size:13px;line-height:1;
+  }
+
+  h1,h2,.display{
+    font-family:'Anton', 'Arial Narrow', sans-serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    text-wrap:balance;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- top mark ---------- */
+  .topmark{
+    display:flex;justify-content:flex-end;align-items:center;gap:14px;
+    padding:20px 0 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;letter-spacing:1.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .lang-switch{
+    display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  }
+  .lang-opt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--muted);background:transparent;border:none;
+    padding:4px 10px;cursor:pointer;
+    transition:background .25s ease, color .25s ease;
+  }
+  .lang-opt:hover{color:var(--accent);}
+  .lang-opt.active{background:var(--accent);color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:18px 0 8px;}
+  .hero h1{
+    font-size:clamp(52px, 13vw, 108px);
+    line-height:0.86;
+    margin:0 0 14px;
+    display:flex;flex-wrap:wrap;
+  }
+  .hero h1 span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(0.5em);
+    animation:letterIn 0.7s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes letterIn{to{opacity:1;transform:translateY(0);}}
+
+  .role{
+    font-size:clamp(15px,2.6vw,19px);
+    color:var(--muted);
+    margin:0 0 20px;
+    max-width:46ch;
+    opacity:0;
+    animation:fadeUp .7s ease forwards;
+    animation-delay:.9s;
+  }
+  .role b{color:var(--ink);font-weight:600;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- route line ---------- */
+  .route{
+    position:relative;
+    padding:16px 0 20px;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:1.15s;
+  }
+  .route-labels{
+    display:flex;justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;letter-spacing:0.5px;
+    color:var(--ink);
+    margin-bottom:10px;
+  }
+  .route-labels .to{color:var(--accent);font-weight:600;}
+  .route-track{position:relative;height:20px;}
+  .route-track svg{width:100%;height:20px;display:block;overflow:visible;}
+  .route-path{
+    fill:none;stroke:var(--line);stroke-width:2;
+  }
+  .route-path-draw{
+    fill:none;stroke:var(--ink);stroke-width:2;
+    stroke-dasharray:600;stroke-dashoffset:600;
+    animation:draw 1.6s 1.3s cubic-bezier(.3,.6,.2,1) forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .route-marker{
+    position:absolute;top:50%;left:0;
+    width:11px;height:11px;border-radius:50%;
+    background:var(--accent);
+    transform:translateY(-50%);
+    offset-path:path('M2,10 C 180,10 260,2 600,10');
+    offset-distance:0%;
+    offset-rotate:0deg;
+    animation:travel 1.6s 1.3s cubic-bezier(.3,.6,.2,1) forwards;
+    box-shadow:0 0 0 4px var(--paper);
+  }
+  @keyframes travel{to{offset-distance:100%;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero h1 span{animation:none;opacity:1;transform:none;}
+    .role,.route{animation:none;opacity:1;}
+    .route-path-draw{animation:none;stroke-dashoffset:0;}
+    .route-marker{animation:none;offset-distance:100%;}
+    .reveal{opacity:1 !important;transform:none !important;}
+    .car-card{transition:none !important;}
+    .cert-inner{transition:none !important;}
+    .reviews-track{animation:none !important;}
+    .reviews-strip{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  }
+
+  /* ---------- photo carousel (coverflow) ---------- */
+  .carousel{margin:14px -20px 0;padding-top:4px;}
+  .car-track{
+    position:relative;width:100%;aspect-ratio:4/3;
+    overflow:hidden;
+  }
+  .car-card{
+    position:absolute;top:0;left:50%;width:66%;height:100%;
+    border-radius:16px;overflow:hidden;
+    box-shadow:0 20px 40px rgba(10,12,16,.22);
+    transition:transform .6s cubic-bezier(.3,.7,.2,1), opacity .6s ease;
+    will-change:transform;
+  }
+  .car-card img,.car-card video{width:100%;height:100%;object-fit:cover;display:block;}
+  .car-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:16px;margin-bottom:4px;padding:0 20px;}
+  .car-dots .dot{
+    width:5.5px;height:5.5px;border-radius:50%;padding:0;border:none;
+    background:var(--line);cursor:pointer;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .car-dots .dot.active{background:var(--accent);transform:scale(1.5);}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:34px 0;border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:2px;
+    color:var(--accent);text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  .eyebrow::before{content:'— ';}
+  .eyebrow.section-title{font-size:15px;letter-spacing:2.5px;margin:0 0 20px;color:var(--ink);}
+  .eyebrow.section-title::before{color:var(--accent);}
+  section h2{font-size:clamp(26px,5vw,34px);margin:0 0 18px;}
+
+  .reveal{transition:opacity .7s ease, transform .7s ease;}
+  .reveal.pre{opacity:0;transform:translateY(22px);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- trayectoria timeline ---------- */
+  .tl{position:relative;padding-left:26px;border-left:2px solid var(--line);}
+  .tl-item{position:relative;padding-bottom:20px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-33px;top:4px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--accent);
+  }
+  .tl-year{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:.5px;}
+  .tl-place{font-size:19px;font-weight:600;margin:2px 0 3px;}
+  .tl-detail{font-size:15px;color:var(--muted);}
+  .tl-detail a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);}
+
+  /* ---------- otto's boot room ---------- */
+  .obr-top{position:relative;min-height:272px;}
+  .obr-eyebrow-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .obr-eyebrow-row .eyebrow{margin-bottom:0;}
+  .ig-mark{
+    display:block;width:26px;height:26px;border-radius:50%;
+    overflow:hidden;flex:none;
+    transition:transform .25s ease;
+  }
+  .ig-mark:hover{transform:scale(1.12);}
+  .ig-mark img{width:100%;height:100%;display:block;object-fit:cover;}
+  .obr-head{display:block;margin-bottom:18px;max-width:calc(100% - 230px);}
+  .obr-head h2{margin:0;}
+  .obr-photo{
+    position:absolute;top:0;right:0;
+    width:210px;height:263px;
+    overflow:hidden;border:1px solid var(--line);
+  }
+  .obr-photo img{width:100%;height:100%;object-fit:cover;}
+  .obr p{font-size:16px;line-height:1.6;margin:0 0 10px;}
+  .ig-link{color:#dd391a;text-decoration:none;border-bottom:1px solid #dd391a;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.3px;}
+  .obr .credential{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    color:var(--accent);letter-spacing:.3px;
+    border-top:1px solid var(--line);padding-top:12px;margin-top:6px;
+  }
+  .obr .credential::before{content:'▲';font-size:10px;}
+  @media (max-width:560px){
+    .obr-top{min-height:0;}
+    .obr-photo{position:static;width:140px;height:175px;margin:0 0 16px;}
+    .obr-head{max-width:100%;}
+  }
+
+  /* ---------- languages: piste symbols ---------- */
+  .langs{display:flex;flex-direction:column;gap:18px;}
+  .lang-row{display:flex;align-items:center;gap:16px;}
+  .lang-sym{flex:none;width:26px;height:26px;position:relative;}
+  .sym-circle{width:16px;height:16px;border-radius:50%;background:#9aa0a3;position:absolute;top:5px;left:5px;}
+  .sym-square{width:14px;height:14px;background:#6b7378;position:absolute;top:6px;left:6px;transform:rotate(45deg);}
+  .sym-diamond{width:15px;height:15px;background:var(--ink);position:absolute;top:5.5px;left:5.5px;transform:rotate(45deg);}
+  .sym-diamond2::before,.sym-diamond2::after{
+    content:'';position:absolute;width:15px;height:15px;background:var(--ink);transform:rotate(45deg);
+  }
+  .sym-diamond2::before{top:0;left:5.5px;}
+  .sym-diamond2::after{top:9px;left:5.5px;}
+  .lang-name{font-weight:600;font-size:17px;min-width:110px;}
+  .lang-level{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase;}
+  /* ---------- certifications ---------- */
+  .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;}
+  .cert{
+    position:relative;
+    perspective:1400px;
+    min-height:168px;
+  }
+  .cert-inner{
+    position:relative;
+    width:100%;height:100%;min-height:168px;
+    transition:transform .6s cubic-bezier(.4,.2,.2,1), box-shadow .35s ease;
+    transform-style:preserve-3d;
+  }
+  .cert:hover .cert-inner{transform:rotateY(180deg);}
+  .cert:hover{box-shadow:0 10px 24px rgba(18,21,27,.12);}
+  .cert-face{
+    position:absolute;inset:0;
+    border:1px solid var(--line);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    transition:border-color .35s ease;
+  }
+  .cert:hover .cert-face{border-color:var(--accent);}
+  .cert-front{
+    padding:20px 16px;
+    display:flex;flex-direction:column;
+  }
+  .cert-head{min-height:56px;}
+  .cert .org{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
+  .cert .org-full{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:5px;}
+  .cert .level{font-family:'Anton',sans-serif;font-size:30px;margin:0 0 6px;text-transform:uppercase;}
+  .cert .detail{font-size:12.5px;color:var(--muted);}
+  .cert-back{
+    transform:rotateY(180deg);
+    overflow:hidden;
+    background:var(--paper);
+  }
+  .cert-back img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  @media (hover:none){
+    .cert:hover .cert-inner{transform:none;}
+    .cert.flipped .cert-inner{transform:rotateY(180deg);}
+  }
+
+  /* ---------- reviews strip ---------- */
+  .reviews-strip{
+    position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;width:100vw;
+    margin-top:-18px;overflow:hidden;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:24px 0;
+  }
+  .reviews-track{display:flex;width:max-content;animation:reviewsScroll 42s linear infinite;}
+  .reviews-strip:hover .reviews-track{animation-play-state:paused;}
+  .review-card{
+    flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;
+    width:380px;padding:0 36px;border-right:1px solid var(--line);
+  }
+  .review-quote{font-size:14.5px;line-height:1.55;color:var(--ink);}
+  .review-quote::before{
+    content:'\201C';color:var(--accent);font-family:'Anton',sans-serif;
+    font-size:28px;line-height:0;vertical-align:-7px;margin-right:3px;
+  }
+  .review-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;
+  }
+  @keyframes reviewsScroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (max-width:560px){
+    .review-card{width:280px;padding:0 22px;}
+  }
+
+  /* ---------- footer / contact ---------- */
+  footer{padding:30px 0 36px;}
+  .contact-line{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:16px;
+    padding-top:22px;
+  }
+  .contact-line a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
+  .foot-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.3px;}
+  .big-contact{font-size:clamp(18px,3.4vw,24px);font-weight:600;}
+  .email-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;}
+  #mailText{font-size:clamp(14px,4.3vw,24px);white-space:nowrap;}
+  .email-row .chip{flex:none;padding:6px 11px;}
+  .copied-note{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    letter-spacing:.3px;color:var(--accent);
+    opacity:0;transform:translateY(-2px);
+    transition:opacity .25s ease, transform .25s ease;
+    pointer-events:none;
+  }
+  .copied-note.show{opacity:1;transform:translateY(0);}
+  .mail-actions{display:flex;gap:8px;margin-top:10px;}
+  .contact-line a.chip,.chip{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:16px;
+    padding:7px 14px;cursor:pointer;text-decoration:none;
+  }
+  .contact-line a.chip:hover,.chip:hover{color:var(--accent);border-color:var(--accent);}
+  .ms-cta{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--accent) !important;text-decoration:none;border:none !important;}
+  .ms-cta:hover{text-decoration:underline;}
+  .hero-cta{margin:0 0 8px;opacity:0;animation:fadeUp .7s ease forwards;animation-delay:1.05s;}
+  .foot-cta{margin-top:18px;}
+  .wa-ico{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.3em;}
+  .nw{white-space:nowrap;}
+  @media (max-width:560px){ .contact .wa-hint,.contact-line .wa-hint{display:block;margin-left:0;margin-top:2px;} }
+  .phone-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .phone-row .chip{padding:6px 11px;}
+  .wa-hint{font-size:12.5px;font-weight:500;opacity:.65;margin-left:.5em;letter-spacing:.3px;white-space:nowrap;}
+  .direct{margin:0 0 14px;max-width:46ch;line-height:1.5;}
+  footer .direct{font-size:16px;color:var(--ink);max-width:none;white-space:nowrap;}
+  .hero-cta,.foot-cta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;}
+  .sm-2{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;color:var(--muted) !important;text-decoration:none;border:none !important;}
+  .sm-2:hover{text-decoration:underline;}
+  .tl-detail a.ms{color:var(--accent);font-weight:600;}
+  @media (prefers-reduced-motion: reduce){.hero-cta{animation:none;opacity:1;}}
+
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div class="inapp-banner" id="inappBanner">
+  <span class="msg" data-en="You're viewing this inside another app &mdash; videos may not play. Copy the link and open it in Safari or Chrome." data-pt="Voc&ecirc; est&aacute; vendo isso dentro de outro app &mdash; os v&iacute;deos podem n&atilde;o funcionar. Copie o link e abra no Safari ou Chrome.">Est&aacute;s viendo esto adentro de otra app &mdash; los videos pueden no andar. Copi&aacute; el link y abrilo en Safari o Chrome.</span>
+  <button type="button" id="inappCopyBtn" data-en="Copy link" data-pt="Copiar link" data-copied-es="&iexcl;Copiado!" data-copied-en="Copied!" data-copied-pt="Copiado!">Copiar link</button>
+  <button type="button" class="close" id="inappCloseBtn" aria-label="Cerrar">&times;</button>
+</div>
+
+<div class="wrap">
+
+  <div class="topmark">
+    <div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma">
+      <button class="lang-opt active" data-lang="es" type="button">ES</button>
+      <button class="lang-opt" data-lang="en" type="button">EN</button>
+      <button class="lang-opt" data-lang="pt" type="button">PT</button>
+    </div>
+    <span>2026 &rarr; Cortina d&rsquo;Ampezzo</span>
+  </div>
+
+  <div class="hero">
+    <h1 id="heroName"></h1>
+    <p class="role" data-en='<b>Alpine Ski Instructor</b><br>Classes for all ages and levels.' data-pt='Instrutora de <b>Esqui Alpino</b><br>Aulas para todas as idades e n&iacute;veis.'>Instructora de <b>Esqu&iacute; Alpino</b><br>Clases para todas las edades y niveles.</p>
+
+    <div class="route">
+      <div class="route-labels">
+        <span>CERRO CATEDRAL, ARG</span>
+        <span class="to">CORTINA D&rsquo;AMPEZZO, ITA &rarr;</span>
+      </div>
+      <div class="route-track">
+        <svg viewBox="0 0 600 20" preserveAspectRatio="none">
+          <path class="route-path" d="M2,10 C 180,10 260,2 598,10"></path>
+          <path class="route-path-draw" d="M2,10 C 180,10 260,2 598,10"></path>
+        </svg>
+        <div class="route-marker"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel" id="photoband">
+    <div class="car-track">
+      <div class="car-card" data-i="0"><img src="images/newphoto3.jpg" alt="Juana Castro con goggles"></div>
+      <div class="car-card" data-i="1"><img src="images/slide2.jpg" alt="Juana Castro esquiando entre nubes"></div>
+      <div class="car-card" data-i="2"><video controls muted playsinline preload="metadata" poster="images/vid4-poster.jpg" src="videos/vid4.mp4"></video></div>
+      <div class="car-card" data-i="3"><img src="images/newphoto6.jpg" alt="Clase de ni&ntilde;os esquiando"></div>
+      <div class="car-card" data-i="4"><img src="images/hero.jpg" alt="Juana Castro esquiando en Cerro Catedral"></div>
+      <div class="car-card" data-i="5"><img src="images/newphoto2.jpg" alt="Juana Castro con grupo de instructoras"></div>
+      <div class="car-card" data-i="6"><video controls muted playsinline preload="metadata" poster="images/vid1-poster.jpg" src="videos/vid1.mp4"></video></div>
+      <div class="car-card" data-i="7"><img src="images/newphoto9.jpg" alt="Juana Castro en el bosque nevado"></div>
+      <div class="car-card" data-i="8"><img src="images/newphoto4.jpg" alt="Juana Castro con su hija"></div>
+      <div class="car-card" data-i="9"><img src="images/slide3.jpg" alt="Juana Castro al atardecer en la cumbre"></div>
+      <div class="car-card" data-i="10"><video controls muted playsinline preload="metadata" poster="images/vid5-poster.jpg" src="videos/vid5.mp4"></video></div>
+      <div class="car-card" data-i="11"><img src="images/newphoto1.jpg" alt="Juana Castro esquiando"></div>
+      <div class="car-card" data-i="12"><img src="images/newphoto7.jpg" alt="Juana Castro esquiando"></div>
+      <div class="car-card" data-i="13"><img src="images/newphoto5.jpg" alt="Grupo de alumnos en la cumbre"></div>
+    </div>
+    <div class="car-dots">
+      <button class="dot active" data-i="0" aria-label="Foto 1" data-en-aria="Photo 1" data-pt-aria="Foto 1"></button>
+      <button class="dot" data-i="1" aria-label="Foto 2" data-en-aria="Photo 2" data-pt-aria="Foto 2"></button>
+      <button class="dot" data-i="2" aria-label="Video 1" data-en-aria="Video 1" data-pt-aria="V&iacute;deo 1"></button>
+      <button class="dot" data-i="3" aria-label="Foto 3" data-en-aria="Photo 3" data-pt-aria="Foto 3"></button>
+      <button class="dot" data-i="4" aria-label="Foto 4" data-en-aria="Photo 4" data-pt-aria="Foto 4"></button>
+      <button class="dot" data-i="5" aria-label="Foto 5" data-en-aria="Photo 5" data-pt-aria="Foto 5"></button>
+      <button class="dot" data-i="6" aria-label="Video 2" data-en-aria="Video 2" data-pt-aria="V&iacute;deo 2"></button>
+      <button class="dot" data-i="7" aria-label="Foto 6" data-en-aria="Photo 6" data-pt-aria="Foto 6"></button>
+      <button class="dot" data-i="8" aria-label="Foto 7" data-en-aria="Photo 7" data-pt-aria="Foto 7"></button>
+      <button class="dot" data-i="9" aria-label="Foto 8" data-en-aria="Photo 8" data-pt-aria="Foto 8"></button>
+      <button class="dot" data-i="10" aria-label="Video 3" data-en-aria="Video 3" data-pt-aria="V&iacute;deo 3"></button>
+      <button class="dot" data-i="11" aria-label="Foto 9" data-en-aria="Photo 9" data-pt-aria="Foto 9"></button>
+      <button class="dot" data-i="12" aria-label="Foto 10" data-en-aria="Photo 10" data-pt-aria="Foto 10"></button>
+      <button class="dot" data-i="13" aria-label="Foto 11" data-en-aria="Photo 11" data-pt-aria="Foto 11"></button>
+    </div>
+  </div>
+
+  <section class="reveal">
+    <p class="eyebrow section-title" data-en="Journey" data-pt="Trajet&oacute;ria">Trayectoria</p>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-year mono" data-en="2010 &ndash; 2019 &middot; 9 seasons" data-pt="2010 &ndash; 2019 &middot; 9 temporadas">2010 &ndash; 2019 &middot; 9 temporadas</div>
+        <div class="tl-place" data-en="Aspen, Colorado (USA)" data-pt="Aspen, Colorado (EUA)">Aspen, Colorado (EEUU)</div>
+        <div class="tl-detail" data-en="Instructor at Aspen Skiing Company." data-pt="Instrutora na Aspen Skiing Company.">Instructora en Aspen Skiing Company.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year mono" data-en="Since 2018 &middot; 9 seasons" data-pt="Desde 2018 &middot; 9 temporadas">Desde 2018 &middot; 9 temporadas</div>
+        <div class="tl-place">Bariloche, Argentina</div>
+        <div class="tl-detail" data-en='Instructor at Cerro Catedral. Partner at <a href="https://www.snowmatch.pro/es/profile/145/?resort=Cerro%20Catedral" target="_blank" rel="noopener">Snowmatch</a>.' data-pt='Instrutora em Cerro Catedral. S&oacute;cia na <a href="https://www.snowmatch.pro/es/profile/145/?resort=Cerro%20Catedral" target="_blank" rel="noopener">Snowmatch</a>.'>Instructora en Cerro Catedral. Socia en <a href="https://www.snowmatch.pro/es/profile/145/?resort=Cerro%20Catedral" target="_blank" rel="noopener">Snowmatch</a>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year mono" data-en="2026 &middot; upcoming season" data-pt="2026 &middot; pr&oacute;xima temporada">2026 &middot; pr&oacute;xima temporada</div>
+        <div class="tl-place" data-en="Cortina d&rsquo;Ampezzo, Italy" data-pt="Cortina d&rsquo;Ampezzo, It&aacute;lia">Cortina d&rsquo;Ampezzo, Italia</div>
+        <div class="tl-detail" data-en="Independent instructor." data-pt="Instrutora independente.">Instructora independiente.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="obr-top">
+      <div class="obr-eyebrow-row">
+        <p class="eyebrow">Otto&rsquo;s Boot Room</p>
+        <a class="ig-mark" href="https://www.instagram.com/ottosbootroom" target="_blank" rel="noopener" id="igMark" aria-label="Otto's Boot Room en Instagram" data-en-aria="Otto's Boot Room on Instagram" data-pt-aria="Otto's Boot Room no Instagram">
+          <img src="images/otto-mark.png" alt="Otto's Boot Room">
+        </a>
+      </div>
+      <div class="obr-head">
+        <h2 data-en="Bootfitting." data-pt="Bootfitting sob<br>medida.">Bootfitting hecho<br>a medida.</h2>
+      </div>
+      <div class="obr-photo"><img src="images/portrait-nohelmet.jpg" alt="Juana Castro" style="object-position:50% 18%;"></div>
+    </div>
+    <div class="obr">
+      <p data-en="Co-founder of the bootfitting and boot alignment workshop at the base of Cerro Catedral." data-pt="Cofundadora do ateli&ecirc; de bootfitting e alinhamento de botas na base do Cerro Catedral.">Cofundadora del taller de bootfitting y alineaci&oacute;n de botas en la base de Cerro Catedral.</p>
+      <p data-en='Custom fitting and tailormade insoles.<br><a class="ig-link" href="https://www.instagram.com/ottosbootroom" target="_blank" rel="noopener">@ottosbootroom</a>' data-pt='Ajuste personalizado e palmilhas sob medida.<br><a class="ig-link" href="https://www.instagram.com/ottosbootroom" target="_blank" rel="noopener">@ottosbootroom</a>'>Ajuste personalizado y plantillas hechas a medida.<br><a class="ig-link" href="https://www.instagram.com/ottosbootroom" target="_blank" rel="noopener">@ottosbootroom</a></p>
+      <div class="credential" data-en="Industrial Designer &middot; UBA, 2017" data-pt="Designer Industrial &middot; UBA, 2017">Dise&ntilde;adora Industrial &middot; UBA, 2017</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow section-title" data-en="Languages" data-pt="Idiomas">Idiomas</p>
+    <div class="langs">
+      <div class="lang-row">
+        <div class="lang-sym"><div class="sym-diamond2"></div></div>
+        <div class="lang-name" data-en="Spanish" data-pt="Espanhol">Espa&ntilde;ol</div>
+        <div class="lang-level" data-en="Native" data-pt="Nativo">Nativo</div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-sym"><div class="sym-diamond"></div></div>
+        <div class="lang-name" data-en="English" data-pt="Ingl&ecirc;s">Ingl&eacute;s</div>
+        <div class="lang-level" data-en="Fluent" data-pt="Muito avan&ccedil;ado">Muy avanzado</div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-sym"><div class="sym-circle"></div></div>
+        <div class="lang-name" data-en="Portuguese" data-pt="Portugu&ecirc;s">Portugu&eacute;s</div>
+        <div class="lang-level" data-en="Basic" data-pt="B&aacute;sico">B&aacute;sico</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow section-title" data-en="Certifications" data-pt="Certifica&ccedil;&otilde;es">Certificaciones</p>
+    <div class="certs">
+      <div class="cert">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div class="cert-head">
+              <div class="org">AADIDESS</div>
+              <div class="org-full" data-en="Argentine Association of Ski, Snowboard and Rescue Instructors" data-pt="Associa&ccedil;&atilde;o Argentina de Instrutores de Esqui, Snowboard e Resgate">Asociaci&oacute;n Argentina de Instructores de Esqu&iacute;, Snowboard y Socorristas</div>
+            </div>
+            <div class="level">III</div>
+            <div class="detail" data-en="Ski Club Coach &middot; working toward Level IV" data-pt="Ski Club Coach &middot; cursando N&iacute;vel IV">Ski Club Coach &middot; en curso Nivel IV</div>
+          </div>
+          <div class="cert-face cert-back"><img src="images/cert-aadidess.jpg" alt="Credencial AADIDESS" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div class="cert-head">
+              <div class="org">PSIA</div>
+              <div class="org-full">Professional Ski Instructors of America</div>
+            </div>
+            <div class="level">III</div>
+            <div class="detail">Children Specialist</div>
+          </div>
+          <div class="cert-face cert-back"><img src="images/cert-psia.jpg" alt="Certificado PSIA" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-inner">
+          <div class="cert-face cert-front">
+            <div class="cert-head">
+              <div class="org">ISIA</div>
+            </div>
+            <div class="level">&#10003;</div>
+            <div class="detail">Card &amp; Stamp</div>
+          </div>
+          <div class="cert-face cert-back"><img src="images/cert-isia.jpg" alt="Credencial ISIA" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow section-title" data-en="What my students say" data-pt="O que dizem meus alunos">Lo que dicen mis alumnos</p>
+  </section>
+  <div class="reviews-strip">
+    <div class="reviews-track">
+      <div class="review-card">
+        <p class="review-quote">Pude corregir errores que ven&iacute;a arrastrando hace a&ntilde;os y no lograba cambiar, una genia Jua!</p>
+        <p class="review-meta">Paula &middot; Snowmatch</p>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Highly recommend Juana for all ages. Clear coaching and excellent mountain knowledge.</p>
+        <p class="review-meta">Elina &middot; Snowmatch</p>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Dia incr&iacute;vel com a Juana em Bariloche. T&eacute;cnica, paci&ecirc;ncia e uma energia muito positiva.</p>
+        <p class="review-meta">Guilherme &middot; Snowmatch</p>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Perfecta para ense&ntilde;arle a mis hijos, mucha paciencia y profesionalismo.</p>
+        <p class="review-meta">Fabiano &middot; Snowmatch</p>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Juana &eacute; uma professora excelente&hellip; explica com clareza e passa muita seguran&ccedil;a.</p>
+        <p class="review-meta">Pedro &middot; Snowmatch</p>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Una clase hermosa con Jua.</p>
+        <p class="review-meta">Antonio &middot; Snowmatch</p>
+      </div>
+      <!-- duplicated for seamless loop -->
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Pude corregir errores que ven&iacute;a arrastrando hace a&ntilde;os y no lograba cambiar, una genia Jua!</p>
+        <p class="review-meta">Paula &middot; Snowmatch</p>
+      </div>
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Highly recommend Juana for all ages. Clear coaching and excellent mountain knowledge.</p>
+        <p class="review-meta">Elina &middot; Snowmatch</p>
+      </div>
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Dia incr&iacute;vel com a Juana em Bariloche. T&eacute;cnica, paci&ecirc;ncia e uma energia muito positiva.</p>
+        <p class="review-meta">Guilherme &middot; Snowmatch</p>
+      </div>
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Perfecta para ense&ntilde;arle a mis hijos, mucha paciencia y profesionalismo.</p>
+        <p class="review-meta">Fabiano &middot; Snowmatch</p>
+      </div>
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Juana &eacute; uma professora excelente&hellip; explica com clareza e passa muita seguran&ccedil;a.</p>
+        <p class="review-meta">Pedro &middot; Snowmatch</p>
+      </div>
+      <div class="review-card" aria-hidden="true">
+        <p class="review-quote">Una clase hermosa con Jua.</p>
+        <p class="review-meta">Antonio &middot; Snowmatch</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="eyebrow" data-en="Contact" data-pt="Contato">Contacto</p>
+    <p class="direct" data-en="Questions and direct bookings via WhatsApp, phone or email." data-pt="D&uacute;vidas e reservas diretas por WhatsApp, telefone ou e-mail.">Consultas y reservas directas por WhatsApp, tel&eacute;fono o mail.</p>
+    <div class="contact-line">
+      <div>
+        <div class="big-contact mono phone-row"><a href="https://wa.me/393318633337" target="_blank" rel="noopener" aria-label="WhatsApp +39 331 863 3337"><span class="nw"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M17.3 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.7-3.8-3.4-.3-.5.3-.4.8-1.3.1-.2 0-.3 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>+39&nbsp;331&nbsp;863&nbsp;3337</span><span class="wa-hint" data-en="Italy &middot; WhatsApp &amp; calls &rarr;" data-pt="It&aacute;lia &middot; WhatsApp e liga&ccedil;&otilde;es &rarr;">Italia &middot; WhatsApp y llamadas &rarr;</span></a><a class="chip" href="tel:+393318633337" data-en="Call" data-pt="Ligar">Llamar</a></div>
+        <div class="big-contact mono phone-row"><a href="https://wa.me/5491153252419" target="_blank" rel="noopener" aria-label="WhatsApp +54 9 11 5325-2419"><span class="nw"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M17.3 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.7-3.8-3.4-.3-.5.3-.4.8-1.3.1-.2 0-.3 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>+54&nbsp;9&nbsp;11&nbsp;5325&#8209;2419</span><span class="wa-hint" data-en="Argentina &middot; WhatsApp &rarr;" data-pt="Argentina &middot; WhatsApp &rarr;">Argentina &middot; WhatsApp &rarr;</span></a></div>
+        <div class="big-contact mono email-row">
+          <span id="mailText">castrocjuana@gmail.com</span>
+          <button type="button" class="chip" id="copyMailBtn" data-en="Copy email" data-pt="Copiar e-mail" data-copied-es="&iexcl;Copiado!" data-copied-en="Copied!" data-copied-pt="Copiado!">Copiar mail</button>
+        </div>
+      </div>
+      <div class="foot-note">Bariloche, ARG &rarr; Cortina d&rsquo;Ampezzo, ITA</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var name = "JUANA CASTRO";
+  var el = document.getElementById('heroName');
+  var i = 0;
+  name.split(' ').forEach(function(word, wi){
+    if (wi > 0) {
+      var sp = document.createElement('span');
+      sp.textContent = ' ';
+      sp.style.animationDelay = (0.08 * i) + 's';
+      el.appendChild(sp);
+      i++;
+    }
+    var wordWrap = document.createElement('span');
+    wordWrap.style.display = 'inline-flex';
+    wordWrap.style.whiteSpace = 'nowrap';
+    word.split('').forEach(function(ch){
+      var span = document.createElement('span');
+      span.textContent = ch;
+      span.style.animationDelay = (0.08 * i) + 's';
+      wordWrap.appendChild(span);
+      i++;
+    });
+    el.appendChild(wordWrap);
+  });
+
+  // ---- route marker: scale its motion path to the real track width (fixes dot drifting right on phones) ----
+  (function(){
+    var track = document.querySelector('.route-track');
+    var marker = document.querySelector('.route-marker');
+    if (!track || !marker) return;
+    function fit(){
+      var k = track.clientWidth / 600;
+      if (!k) return;
+      marker.style.offsetPath = "path('M" + (2*k) + ",10 C " + (180*k) + ",10 " + (260*k) + ",2 " + (598*k) + ",10')";
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+  })();
+
+  // ---- in-app browser detection banner ----
+  (function(){
+    var banner = document.getElementById('inappBanner');
+    var copyBtn = document.getElementById('inappCopyBtn');
+    var closeBtn = document.getElementById('inappCloseBtn');
+    if (!banner) return;
+    var ua = navigator.userAgent || '';
+    var isInApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|TikTok|musical_ly|WhatsApp|Twitter/i.test(ua);
+    if (!isInApp) return;
+    banner.classList.add('show');
+    closeBtn.addEventListener('click', function(){ banner.classList.remove('show'); });
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          var original = copyBtn.textContent;
+          var lang = document.documentElement.lang || 'es';
+          copyBtn.textContent = copyBtn.getAttribute('data-copied-' + lang) || copyBtn.getAttribute('data-copied-es');
+          setTimeout(function(){ copyBtn.textContent = original; }, 1800);
+        }).catch(function(){});
+      }
+    });
+  })();
+
+  // ---- email: copy-address button (execCommand fallback for iOS / sandboxed frames) ----
+  (function(){
+    var btn = document.getElementById('copyMailBtn');
+    if (!btn) return;
+    var address = 'castrocjuana@gmail.com';
+    function legacyCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = address; ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, address.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done(){
+      var lang = document.documentElement.lang || 'es';
+      var original = btn.innerHTML;
+      btn.textContent = btn.getAttribute('data-copied-' + lang) || btn.getAttribute('data-copied-es');
+      setTimeout(function(){ btn.innerHTML = original; }, 1800);
+    }
+    btn.addEventListener('click', function(){
+      if (legacyCopy()) { done(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(done).catch(function(){});
+      }
+    });
+  })();
+
+  // ---- language switch (ES / EN / PT) ----
+  (function(){
+    var opts = document.querySelectorAll('.lang-opt');
+    if (!opts.length) return;
+    var textNodes = document.querySelectorAll('[data-en]');
+    var ariaNodes = document.querySelectorAll('[data-en-aria]');
+    textNodes.forEach(function(node){ node.dataset.es = node.innerHTML; });
+    ariaNodes.forEach(function(node){ node.dataset.esAria = node.getAttribute('aria-label'); });
+    var lang = 'es';
+    function apply(){
+      textNodes.forEach(function(node){
+        var html = lang === 'en' ? node.dataset.en : (lang === 'pt' ? node.dataset.pt : node.dataset.es);
+        node.innerHTML = html || node.dataset.es;
+      });
+      ariaNodes.forEach(function(node){
+        var label = lang === 'en' ? node.dataset.enAria : (lang === 'pt' ? node.dataset.ptAria : node.dataset.esAria);
+        node.setAttribute('aria-label', label || node.dataset.esAria);
+      });
+      opts.forEach(function(o){ o.classList.toggle('active', o.dataset.lang === lang); });
+      document.documentElement.lang = lang;
+    }
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        lang = o.dataset.lang;
+        apply();
+      });
+    });
+  })();
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!reduced && 'IntersectionObserver' in window) {
+    items.forEach(function(it){ it.classList.add('pre'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.remove('pre'); e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    items.forEach(function(it){ io.observe(it); });
+    // safety net: if something goes wrong, never leave content invisible
+    setTimeout(function(){ items.forEach(function(it){ it.classList.remove('pre'); }); }, 4000);
+  }
+
+  // ---- certification cards: tap-to-flip on touch devices ----
+  document.querySelectorAll('.cert').forEach(function(c){
+    c.addEventListener('click', function(){
+      if (matchMedia('(hover:none)').matches) { c.classList.toggle('flipped'); }
+    });
+  });
+
+  // ---- photo carousel (coverflow) ----
+  var band = document.getElementById('photoband');
+  if (band) {
+    var cards = band.querySelectorAll('.car-card');
+    var dots = band.querySelectorAll('.dot');
+    var current = 0;
+    var timer = null;
+
+    function stopAutoplay(){ clearInterval(timer); }
+    function startAutoplay(){
+      if (reduced) return;
+      clearInterval(timer);
+      timer = setInterval(next, 5500);
+    }
+    function render(){
+      var len = cards.length;
+      var activeIsVideo = false;
+      cards.forEach(function(card, i){
+        var offset = i - current;
+        if (offset > len / 2) offset -= len;
+        if (offset < -len / 2) offset += len;
+        var scale = offset === 0 ? 1 : 0.86;
+        var op = offset === 0 ? 1 : (Math.abs(offset) === 1 ? 0.55 : 0);
+        card.style.transform = 'translate(-50%,0) translateX(' + (offset * 62) + '%) scale(' + scale + ')';
+        card.style.opacity = op;
+        card.style.zIndex = offset === 0 ? 2 : 1;
+        card.style.pointerEvents = Math.abs(offset) > 1 ? 'none' : 'auto';
+        card.style.cursor = offset === 0 ? '' : 'pointer';
+        var vid = card.querySelector('video');
+        if (vid) {
+          if (offset === 0) {
+            activeIsVideo = true;
+            if (vid.paused) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+          } else if (!vid.paused) {
+            vid.pause();
+            try { vid.currentTime = 0; } catch(e){}
+          }
+        }
+      });
+      dots.forEach(function(d, i){ d.classList.toggle('active', i === current); });
+      // let a video play fully, with its own controls, without the carousel pulling it away
+      if (activeIsVideo) { stopAutoplay(); } else { startAutoplay(); }
+    }
+    function goTo(i){ current = (i + cards.length) % cards.length; render(); }
+    function next(){ goTo(current + 1); }
+    // ---- iPhone/Safari-safe video loading ----
+    // Safari plays <video> through a separate media loader that needs HTTP Range support
+    // and the page's own cookies; on hosted artifacts that can fail. So on Apple devices
+    // (or on any load error) we fetch the file ourselves and play it from memory:
+    // first as a blob: URL, and if that is refused, as a data: URL.
+    var IS_APPLE = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ||
+      (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|FxiOS|Android/.test(navigator.userAgent));
+    function robustVideo(v, onReady){
+      var orig = v.getAttribute('src'), stage = 0, bytes = null;
+      v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+      function getBytes(){
+        if (bytes) return Promise.resolve(bytes);
+        return fetch(orig, {credentials:'include'}).then(function(r){
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.arrayBuffer();
+        }).then(function(b){ bytes = b; return b; });
+      }
+      function swap(src){
+        v.src = src; v.load();
+        v.addEventListener('loadeddata', function once(){ v.removeEventListener('loadeddata', once); if (onReady) onReady(v); });
+      }
+      function tryBlob(){
+        if (stage > 0) return; stage = 1;
+        getBytes().then(function(b){
+          swap(URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
+        }).catch(function(){ stage = 1; tryData(); });
+      }
+      function tryData(){
+        if (stage > 1) return; stage = 2;
+        getBytes().then(function(b){
+          return new Promise(function(res, rej){
+            var fr = new FileReader();
+            fr.onload = function(){ res(fr.result); }; fr.onerror = rej;
+            fr.readAsDataURL(new Blob([b], {type:'video/mp4'}));
+          });
+        }).then(swap).catch(function(){});
+      }
+      v.addEventListener('error', function(){ if (stage === 0) tryBlob(); else if (stage === 1) tryData(); });
+      if (IS_APPLE) tryBlob();
+    }
+
+    cards.forEach(function(card){
+      var v = card.querySelector('video');
+      if (!v) return;
+      robustVideo(v, function(vv){
+        if (card.getAttribute('data-i') == current) { var p = vv.play(); if (p && p.catch) p.catch(function(){}); }
+      });
+    });
+
+    // when a video finishes, move on to the next slide on its own
+    cards.forEach(function(card){
+      var vid = card.querySelector('video');
+      if (vid) {
+        vid.addEventListener('ended', function(){ next(); });
+        // if a video fails to load/play, don't get stuck: show its poster and move on
+        vid.addEventListener('error', function(){
+          if (card.getAttribute('data-i') == current) { startAutoplay(); }
+        });
+      }
+    });
+    // tapping a card peeking at the side brings it to the center
+    cards.forEach(function(card, i){
+      card.addEventListener('click', function(e){
+        if (i !== current) {
+          e.preventDefault();
+          goTo(i);
+        }
+      });
+    });
+    dots.forEach(function(dot){
+      dot.addEventListener('click', function(){
+        goTo(parseInt(dot.getAttribute('data-i'), 10));
+      });
+    });
+    // basic swipe support
+    var touchX = null;
+    band.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+    band.addEventListener('touchend', function(e){
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) { goTo(current + (dx < 0 ? 1 : -1)); }
+      touchX = null;
+    }, {passive:true});
+    render();
+  }
+
+  // ---- keep the direct-contact sentence on one line (shrink a little if needed) ----
+  (function(){
+    var el = document.querySelector('footer .direct');
+    if (!el) return;
+    function fit(){
+      el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth && size > 12.5){ size -= .5; el.style.fontSize = size + 'px'; }
+      if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    document.querySelectorAll('.lang-opt').forEach(function(o){ o.addEventListener('click', function(){ setTimeout(fit, 0); }); });
+  })();
+})();
+</script>
+
+</body></html>
